@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2C-haneef</title>
+    <link rel="shortcut icon" href="images/main_icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body class="admin-body">
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-left">
+                <div class="login-content">
+                     <img src="images/banner-logo.png" alt="">
+                    <h2>C2 chicken</h2>
+                    <p>Admin Portal</p>
+                    <div class="login-features">
+                        <div class="feature"><i class="fas fa-check-circle"></i> Sales Reports</div>
+                        <div class="feature"><i class="fas fa-check-circle"></i> Payment Analytics</div>
+                        <div class="feature"><i class="fas fa-check-circle"></i> Inventory Management</div>
+                    </div>
+                </div>
+            </div>
+            <div class="login-right">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <h3>Admin Login</h3>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" value="admin" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" value="12345" required>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <span>Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div class="back"><a href="index.html"><i class="fas fa-arrow-left"></i>back home</a></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <div id="adminDashboard" style="display: none;">
+        <!-- Sidebar -->
+         <a id="toggleSidebarBtn" href="#"><img src="images/main_icon.png" alt=""></a>
+        <div class="admin-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"><img src="images/banner-logo.png" alt=""></a>
+                <h2>C2C<span>Chicken</span></h2>
+                <p>Admin Panel</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('dashboard',event)">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('categories')">
+                    <i class="fas fa-tags"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('foods')">
+                    <i class="fas fa-drumstick-bite"></i>
+                    <span>Food Items</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('orders')">
+                    <i class="fas fa-history"></i>
+                    <span>Orders</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="admin-section active">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                    <div class="date-display" id="currentDateTime"></div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card gradient-red">
+                        <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
+                        <div class="stat-content">
+                            <h3>Daily Income</h3>
+                            <div class="stat-value" id="dailyTotal">$0.00</div>
+                            <div class="stat-details">
+                                <span class="gpay">GPay: $<span id="dailyGpay">0.00</span></span>
+                                <span class="cash">Cash: $<span id="dailyCash">0.00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card gradient-yellow">
+                        <div class="stat-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <div class="stat-content">
+                            <h3>Monthly Income</h3>
+                            <div class="stat-value" id="monthlyTotal">$0.00</div>
+                            <div class="stat-details">
+                                <span class="gpay">GPay: $<span id="monthlyGpay">0.00</span></span>
+                                <span class="cash">Cash: $<span id="monthlyCash">0.00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card gradient-green">
+                        <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="stat-content">
+                            <h3>Total Orders</h3>
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-details">All time orders</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card gradient-orange">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-content">
+                            <h3>Avg Order</h3>
+                            <div class="stat-value" id="avgOrder">$0.00</div>
+                            <div class="stat-details">Per transaction</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="recent-orders-card">
+                    <div class="card-header">
+                        <h3>Recent Orders</h3>
+                        <a href="#" onclick="showSection('orders')">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="recent-orders-table" id="recentOrdersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Payment</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reportsSection" class="admin-section">
+                <div class="section-header">
+                    <h2>Sales Reports</h2>
+                     <div class="report-actions">
+                        <button class="btn-pdf" onclick="downloadPDFReport('daily')">
+                            <i class="fas fa-file-pdf"></i> Daily PDF
+                        </button>
+                        <button class="btn-pdf" onclick="downloadPDFReport('monthly')">
+                            <i class="fas fa-file-pdf"></i> Monthly PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Date Range Filter -->
+                <div class="date-range-card">
+                    <h3>Custom Date Report</h3>
+                    <div class="date-range-filters">
+                        <div class="filter-group">
+                            <label>From:</label>
+                            <input type="date" id="reportStartDate">
+                        </div>
+                        <div class="filter-group">
+                            <label>To:</label>
+                            <input type="date" id="reportEndDate">
+                        </div>
+                        <button class="btn-filter" onclick="generateCustomReport()">
+                            <i class="fas fa-search"></i> Generate
+                        </button>
+                        <button class="btn-pdf" onclick="downloadCustomPDF()">
+                            <i class="fas fa-file-pdf"></i> Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Report Results -->
+                <div class="report-results" id="reportResults"></div>
+            </div>
+
+            <!-- Categories Section -->
+            <div id="categoriesSection" class="admin-section">
+                <div class="section-header">
+                    <h2>Manage Categories</h2>
+                    <button class="btn-add" onclick="showAddCategoryModal()">
+                        <i class="fas fa-plus"></i> Add Category
+                    </button>
+                </div>
+                <div class="categories-grid-admin" id="categoriesGridAdmin"></div>
+            </div>
+
+            <!-- Foods Section -->
+            <div id="foodsSection" class="admin-section">
+                <div class="section-header">
+                    <h2>Manage Food Items</h2>
+                    <button class="btn-add" onclick="showAddFoodModal()">
+                        <i class="fas fa-plus"></i> Add Food
+                    </button>
+                </div>
+                <div class="food-filters">
+                    <input type="text" id="searchFood" placeholder="Search food items..." class="search-input">
+                    <select id="filterCategory" onchange="filterFoods()">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+                <div class="foods-grid-admin" id="foodsGridAdmin"></div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="ordersSection" class="admin-section">
+                <div class="section-header">
+                    <h2>Order History</h2>
+                </div>
+                <div class="orders-table-container" id="ordersTableContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Add Category</h3>
+                <span class="close" onclick="closeModal('categoryModal')">&times;</span>
+            </div>
+            <form id="categoryForm" onsubmit="saveCategory(event)">
+                <input type="hidden" id="categoryId">
+                <div class="form-group">
+                    <label>Category Name</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="categoryDescription"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="categoryImage" required>
+                    <small>Use Unsplash or Pexels URLs</small>
+                </div>
+                <button type="submit" class="btn-save">Save Category</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Food Modal -->
+    <div class="modal" id="foodModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="foodModalTitle">Add Food Item</h3>
+                <span class="close" onclick="closeModal('foodModal')">&times;</span>
+            </div>
+            <form id="foodForm" onsubmit="saveFood(event)">
+                <input type="hidden" id="foodId">
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Food Name</label>
+                        <input type="text" id="foodName" required>
+                    </div>
+                    <div class="form-group half">
+                        <label>Price ($)</label>
+                        <input type="number" id="foodPrice" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="foodDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="foodCategory" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="url" id="foodImage" required>
+                </div>
+                <button type="submit" class="btn-save">Save Food Item</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="libs/qrcode.min.js"></script>
+    <script src="database.js"></script>
+</body>
+</html>

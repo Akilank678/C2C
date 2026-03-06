@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2C-haneef</title>
+    <link rel="shortcut icon" href="images/main_icon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">
+                <i><img src="images/banner-logo.png" alt=""></i>
+                <div class="logo-text">
+                    <h1>LIFE IS SHORT<span>Make it sweet</span></h1>
+                    <!-- <p>Fried Chicken POS</p> -->
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="admin.html" class="admin-link">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Admin</span>
+                </a>
+                <button class="cart-toggle" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1>C2C Chicken</h1>
+            <p>One bite… and you’re hooked for life!</p>
+        </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Categories Section -->
+        <section class="categories-section">
+            <div class="section-header">
+                <h2>Our Chicken Categories</h2>
+                <p>Choose your favorite chicken dishes</p>
+            </div>
+            <div class="categories-grid" id="categoriesGrid"></div>
+        </section>
+
+        <!-- Foods Section (Hidden by default) -->
+        <section class="foods-section" id="foodsSection" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn" onclick="showCategories()">
+                    <i class="fas fa-arrow-left"></i> Back to Categories
+                </button>
+                <h2 id="selectedCategoryTitle">Chicken Items</h2>
+            </div>
+            <div class="foods-grid" id="foodsGrid"></div>
+        </section>
+    </div>
+
+    <!-- Shopping Cart Panel -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Order</h3>
+            <button class="close-cart" onclick="toggleCart()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cartItems"></div>
+        
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+            <div class="cart-actions">
+                <button class="clear-cart" onclick="clearCart()">
+                    <i class="fas fa-trash"></i> Clear
+                </button>
+                <button class="checkout-btn" onclick="showPaymentModal()">
+                    <i class="fas fa-credit-card"></i> Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Food Details Modal -->
+    <div class="modal" id="foodModal">
+        <div class="modal-content food-modal">
+            <span class="close" onclick="closeModal('foodModal')">&times;</span>
+            <div id="foodModalContent" class="food-modal-content"></div>
+        </div>
+    </div>
+
+<!-- Customer Seats Section -->
+<section class="customer-section">
+    <div class="section-header">
+        <h2><i class="fas fa-users"></i> Customer Seats</h2>
+        <p>Manage orders per seat</p>
+    </div>
+    
+    <div class="seats-container" id="seatsContainer">
+        <!-- Seat 1 -->
+        <div class="seat-card" data-seat="1">
+            <div class="seat-header">
+                <div class="seat-title">
+                    <i class="fas fa-chair"></i>
+                    <h3>Seat 1</h3>
+                </div>
+                <span class="seat-status available" id="seatStatus1">Available</span>
+            </div>
+            <div class="seat-items" id="seatItems1">
+                <div class="empty-seat">No items added</div>
+            </div>
+            <div class="seat-footer">
+                <div class="seat-total">
+                    <span>Total:</span>
+                    <strong id="seatTotal1">₱0.00</strong>
+                </div>
+                <div class="seat-actions">
+                    <button class="seat-add-btn" onclick="showFoodsForSeat(1)">
+                        <i class="fas fa-plus-circle"></i> Add Food
+                    </button>
+                    <button class="seat-complete-btn" onclick="completeSeatOrder(1)" id="seatCompleteBtn1" disabled>
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seat 2 -->
+        <div class="seat-card" data-seat="2">
+            <div class="seat-header">
+                <div class="seat-title">
+                    <i class="fas fa-chair"></i>
+                    <h3>Seat 2</h3>
+                </div>
+                <span class="seat-status available" id="seatStatus2">Available</span>
+            </div>
+            <div class="seat-items" id="seatItems2">
+                <div class="empty-seat">No items added</div>
+            </div>
+            <div class="seat-footer">
+                <div class="seat-total">
+                    <span>Total:</span>
+                    <strong id="seatTotal2">₱0.00</strong>
+                </div>
+                <div class="seat-actions">
+                    <button class="seat-add-btn" onclick="showFoodsForSeat(2)">
+                        <i class="fas fa-plus-circle"></i> Add Food
+                    </button>
+                    <button class="seat-complete-btn" onclick="completeSeatOrder(2)" id="seatCompleteBtn2" disabled>
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seat 3 -->
+        <div class="seat-card" data-seat="3">
+            <div class="seat-header">
+                <div class="seat-title">
+                    <i class="fas fa-chair"></i>
+                    <h3>Seat 3</h3>
+                </div>
+                <span class="seat-status available" id="seatStatus3">Available</span>
+            </div>
+            <div class="seat-items" id="seatItems3">
+                <div class="empty-seat">No items added</div>
+            </div>
+            <div class="seat-footer">
+                <div class="seat-total">
+                    <span>Total:</span>
+                    <strong id="seatTotal3">₱0.00</strong>
+                </div>
+                <div class="seat-actions">
+                    <button class="seat-add-btn" onclick="showFoodsForSeat(3)">
+                        <i class="fas fa-plus-circle"></i> Add Food
+                    </button>
+                    <button class="seat-complete-btn" onclick="completeSeatOrder(3)" id="seatCompleteBtn3" disabled>
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seat 4 -->
+        <div class="seat-card" data-seat="4">
+            <div class="seat-header">
+                <div class="seat-title">
+                    <i class="fas fa-chair"></i>
+                    <h3>Seat 4</h3>
+                </div>
+                <span class="seat-status available" id="seatStatus4">Available</span>
+            </div>
+            <div class="seat-items" id="seatItems4">
+                <div class="empty-seat">No items added</div>
+            </div>
+            <div class="seat-footer">
+                <div class="seat-total">
+                    <span>Total:</span>
+                    <strong id="seatTotal4">₱0.00</strong>
+                </div>
+                <div class="seat-actions">
+                    <button class="seat-add-btn" onclick="showFoodsForSeat(4)">
+                        <i class="fas fa-plus-circle"></i> Add Food
+                    </button>
+                    <button class="seat-complete-btn" onclick="completeSeatOrder(4)" id="seatCompleteBtn4" disabled>
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Seat Selection Modal (Hidden by default) -->
+<div class="modal" id="seatFoodModal">
+    <div class="modal-content seat-food-modal">
+        <div class="modal-header">
+            <h3 id="seatModalTitle">Select Food for <span id="selectedSeatDisplay">Seat 1</span></h3>
+            <span class="close" onclick="closeSeatFoodModal()">&times;</span>
+        </div>
+
+        <!-- Search Bar -->
+        <div style="padding:10px;">
+            <input type="text" 
+                   id="seatFoodSearch" 
+                   placeholder="Search food..." 
+                   onkeyup="searchSeatFood()" 
+                   style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+        </div>
+
+        <div class="seat-food-grid" id="seatFoodGrid">
+            <!-- Food items will be loaded here -->
+        </div>
+    </div>
+</div>
+
+     <!-- notes area -->
+    <div class="notes-card">
+      <p> <i class="fa-solid fa-pen-to-square"></i>Note...</p>
+      <textarea id="noteField" rows="2" placeholder="Chef's note....."></textarea>
+      <button class="save-btn" id="saveNoteBtn"> <i class="fa-regular fa-message"></i> Save note</button>
+    </div>
+
+    <!-- Payment Method Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content payment-modal">
+            <div class="modal-header">
+                <h2>Select Payment Method</h2>
+                <span class="close" onclick="closeModal('paymentModal')">&times;</span>
+            </div>
+            <div class="payment-options">
+                <div class="payment-option" onclick="showGPayPayment()">
+                    <div class="payment-icon gpay">
+                        <i class="fab fa-google-pay"></i>
+                    </div>
+                    <h3>Google Pay</h3>
+                    <p>Pay with QR code</p>
+                </div>
+                <div class="payment-option" onclick="showCashPayment()">
+                    <div class="payment-icon cash">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Cash</h3>
+                    <p>Pay at counter</p>
+                </div>
+                <div class="payment-option" onclick="showSplitPayment()">
+                    <div class="payment-icon split">
+                        <i class="fas fa-split"></i>
+                    </div>
+                    <h3>Split Payment</h3>
+                    <p>GPay + Cash</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPay Payment Modal -->
+    <div class="modal" id="gpayModal">
+        <div class="modal-content gpay-modal">
+            <div class="modal-header">
+                <h2><i class="fab fa-google-pay"></i> Google Pay</h2>
+                <span class="close" onclick="closeModal('gpayModal')">&times;</span>
+            </div>
+            <div class="gpay-content">
+                <div class="amount-display">
+                    <span>Total Amount:</span>
+                    <strong id="gpayAmount">$0.00</strong>
+                </div>
+                <div class="qr-container" id="qrContainer"></div>
+                <p class="scan-instruction">Scan QR code with Google Pay app</p>
+                <div class="payment-actions">
+                    <button class="btn-complete" onclick="completeGPayPayment()">
+                        <i class="fas fa-check-circle"></i> Payment Completed
+                    </button>
+                    <button class="btn-cancel" onclick="closeModal('gpayModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cash Payment Modal -->
+    <div class="modal" id="cashModal">
+        <div class="modal-content cash-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-money-bill-wave"></i> Cash Payment</h2>
+                <span class="close" onclick="closeModal('cashModal')">&times;</span>
+            </div>
+            <div class="cash-content">
+                <div class="amount-display">
+                    <span>Total Amount:</span>
+                    <strong id="cashAmount">$0.00</strong>
+                </div>
+                <div class="cash-input-group">
+                    <label>Amount Received</label>
+                    <input type="number" id="amountReceived" placeholder="Enter amount" oninput="calculateChange()">
+                </div>
+                <div class="change-display">
+                    <span>Change:</span>
+                    <strong id="changeAmount">$0.00</strong>
+                </div>
+                <div class="payment-actions">
+                    <button class="btn-complete" onclick="completeCashPayment()">
+                        <i class="fas fa-check-circle"></i> Complete Payment
+                    </button>
+                    <button class="btn-cancel" onclick="closeModal('cashModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Split Payment Modal -->
+    <div class="modal" id="splitModal">
+        <div class="modal-content split-modal">
+            <div class="modal-header">
+                <h2><i class="fas fa-split"></i> Split Payment</h2>
+                <span class="close" onclick="closeModal('splitModal')">&times;</span>
+            </div>
+            <div class="split-content">
+                <div class="amount-display">
+                    <span>Total Amount:</span>
+                    <strong id="splitTotal">$0.00</strong>
+                </div>
+                <div class="split-inputs">
+                    <div class="split-input-group">
+                        <label><i class="fab fa-google-pay"></i> GPay Amount</label>
+                        <input type="number" id="gpaySplitAmount" placeholder="Enter GPay amount" oninput="validateSplitPayment()">
+                    </div>
+                    <div class="split-input-group">
+                        <label><i class="fas fa-money-bill-wave"></i> Cash Amount</label>
+                        <input type="number" id="cashSplitAmount" placeholder="Enter cash amount" oninput="validateSplitPayment()">
+                    </div>
+                </div>
+                <div class="split-validation" id="splitValidation"></div>
+                <div class="qr-container" id="splitQrContainer" style="display: none;"></div>
+                <div class="payment-actions">
+                    <button class="btn-complete" id="completeSplitBtn" onclick="completeSplitPayment()" disabled>
+                        <i class="fas fa-check-circle"></i> Complete Payment
+                    </button>
+                    <button class="btn-cancel" onclick="closeModal('splitModal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable Bill Template -->
+    <div id="billTemplate" style="display: none;">
+        <div class="thermal-bill">
+            <div class="bill-header">
+                <h2>C2C CHICKEN</h2>
+                <p>64-86,raja veethi,kurinjipadi-607303</p>
+                <p>Tel: (123) 456-7890</p>
+                <hr>
+            </div>
+            <div class="bill-info">
+                <p><strong>Order #:</strong> <span id="billOrderNumber"></span></p>
+                <p><strong>Date:</strong> <span id="billDate"></span></p>
+                <p><strong>Time:</strong> <span id="billTime"></span></p>
+                <p><strong>Payment:</strong> <span id="billPaymentMethod"></span></p>
+                <div id="billSplitDetails" style="display: none;">
+                    <p><strong>GPay:</strong> <span id="billGpayAmount"></span></p>
+                    <p><strong>Cash:</strong> <span id="billCashAmount"></span></p>
+                </div>
+            </div>
+            <hr>
+            <table class="bill-items">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody id="billItems"></tbody>
+            </table>
+            <hr>
+            <div class="bill-summary">
+                <div class="bill-row">
+                    <span>Subtotal:</span>
+                    <span id="billSubtotal"></span>
+                </div>
+                <div class="bill-row total">
+                    <span>TOTAL:</span>
+                    <span id="billTotal"></span>
+                </div>
+            </div>
+            <div class="bill-footer">
+                <p>Thank you for your purchase!</p>
+                <p>Visit us again!</p>
+                <p>www.goldencrispy.com</p>
+            </div>
+        </div>
+    </div>
+    <!-- small footer (extra requirement) -->
+    <footer class="footer">
+      <p>© fresh bites · enjoy in c2c</p>
+    </footer>
+  </div>
+  
+
+    <!-- Scripts -->
+    <script src="libs/qrcode.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/bill.js"></script>
+    <script src="libs/qrcode.min.js"></script>
+    <script src="database.js"></script>
+</body>
+</html>
